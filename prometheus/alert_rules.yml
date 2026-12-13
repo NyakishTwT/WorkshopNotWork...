@@ -1,0 +1,11 @@
+groups:
+  - name: guestbook
+    rules:
+      - alert: HighRequestRate
+        expr: rate(http_requests_total[1m]) > 10
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Высокий RPS на guestbook"
+          description: "RPS = {{ $value }}"
